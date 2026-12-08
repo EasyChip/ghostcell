@@ -86,3 +86,10 @@ To compare Liberty interfaces, run `ghostcell compare lib reference.lib candidat
 [Command reference](TOOL_USAGE.md) · [Linux packages](PACKAGING.md) · [Tessera ALU example](examples/tessera-alu/README.md)
 
 The native C++ and Qt implementation lives on `main`. The previous Python and Tauri implementation is available on the [legacy branch](https://github.com/EasyChip/GhostCell/tree/legacy).
+
+## How to contribute
+
+[Create a GitHub issue](https://github.com/EasyChip/ghostcell/issues/new) to report a bug, suggest a feature, or propose a code or documentation change. Pull requests are disabled.
+
+- For a bug, include your GhostCell version, the command or steps to reproduce it, and what you expected to happen. If you can share a minimal RTL, LEF, or Liberty example, attach it to the issue.
+- For a feature or proposed change, describe what you want to do and where the current workflow falls short.
