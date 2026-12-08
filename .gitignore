@@ -1,0 +1,9 @@
+# Local dependency checkouts, build products and generated abstracts.
+/gf180/
+/build/
+/out/
+.venv-build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/settings.local.json

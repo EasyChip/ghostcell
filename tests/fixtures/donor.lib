@@ -1,0 +1,53 @@
+library (donor_lib) {
+  technology (cmos);
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  leakage_power_unit : "1nW";
+  capacitive_load_unit (1,pf);
+  pulling_resistance_unit : "1kohm";
+  nom_process : 1;
+  nom_temperature : 25;
+  nom_voltage : 1.8;
+  lu_table_template (donor_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.010, 0.300");
+    index_2 ("0.001, 0.100");
+  }
+  cell (BUF_X1) {
+    area : 1;
+    pin (A) {
+      direction : "input";
+    }
+    pin (Z) {
+      direction : "output";
+      function : "A";
+      timing () {
+        related_pin : "A";
+        timing_sense : "positive_unate";
+        cell_rise (donor_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.010, 0.020", "0.030, 0.040");
+        }
+        cell_fall (donor_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.010, 0.020", "0.030, 0.040");
+        }
+        rise_transition (donor_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.010, 0.020", "0.030, 0.040");
+        }
+        fall_transition (donor_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.010, 0.020", "0.030, 0.040");
+        }
+      }
+    }
+  }
+}

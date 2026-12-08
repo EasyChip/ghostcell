@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GhostCell User Manual</title><link rel="stylesheet" href="manual.css"></head><body>
+<article class="cover" data-book="GhostCell · User manual"><p class="edition">GHOSTCELL 0.2.0  /  LINUX</p>
+<h1>User manual</h1>
+<p>Generate a physical and timing abstract from SystemVerilog. Inspect the macro, edit a pin, then check exactly what changed. One executable serves both the shell and the layout window.</p>
+<figure><img src="workspace.png" alt="GhostCell sample comparison with the moved pin selected"><figcaption>Start GhostCell and choose <b>Explore a sample comparison</b>. Select pin <code>b</code> to inspect its two rectangles, then choose <b>Show on layout</b>.</figcaption></figure>
+<h3>Where to start</h3><p>Install and generate your first macro on page 2. Edit it from the GUI or Tcl on page 3, compare two versions on page 4, and automate validated saves on page 5.</p></article>
+
+<article data-book="GhostCell · User manual"><h2>Generate your first macro</h2>
+<p>The examples use repository fixtures. Run them from the repository root. For a source build, add <code>build/native</code> to your shell’s search path. For a packaged installation, run the installed executable directly.</p>
+<h3>Install on Ubuntu or use a source build</h3>
+<pre>sudo apt install ./build/release/ghostcell_0.2.0_amd64.deb
+ghostcell version --json
+ghostcell capabilities --json</pre>
+<p>For a source build, follow the root README and set <code>export PATH="$PWD/build/native:$PATH"</code> in each terminal. The AppImage and archive also accept the same commands. The capabilities response identifies the bundled profiles and available validators.</p>
+<h3>Generate LEF and Liberty</h3>
+<pre>ghostcell gen all --rtl tests/fixtures/top.sv \
+  --pdk sky130 --tech-lef techlibs/sky130/sky130_fd_sc_hd.tlef \
+  --out-dir build/demo --with-klayout --with-yosys</pre>
+<p>The example has four ports and expands to 18 signal pins. KLayout checks the LEF and Yosys reads the Liberty. A successful run prints the artifact paths and a validation summary.</p>
+<table><tr><th>Output</th><th>How to use it</th></tr><tr><td>top.lef</td><td>Macro outline, named pins and routing obstructions for early placement and routing.</td></tr><tr><td>top.lib.gz</td><td>Compressed Liberty abstract. Import as a black box. Use characterized timing for signoff.</td></tr></table>
+<h3>Use your own RTL</h3><p>Repeat <code>--rtl FILE</code> for multiple sources and supply the matching technology LEF. Use <code>--outline 80x100</code> for a fixed outline or <code>--pin-order FILE</code> for edge assignments. Select the top with <code>--module NAME</code> in multi-module inputs. Use <code>gen lef</code> or <code>gen lib</code> for a single artifact. Use <code>--pdk-profile FILE</code> for a custom process. The developer manual describes the YAML roles.</p></article>
+
+<article data-book="GhostCell · User manual"><h2>Edit a pin in the live window</h2>
+<p>Work on a copy so you can compare your change with the original. A session name identifies the window when sending commands from another terminal.</p>
+<pre>cp build/demo/top.lef build/demo/edited.lef
+ghostcell gui build/demo/edited.lef --session work</pre>
+<h3>Inspect and edit</h3>
+<ol><li>Use <b>Find a pin</b> to filter the list. Double-click a row to zoom or click a rectangle in <b>Layout</b>. Scroll to zoom, drag to pan, or choose <b>Fit layout</b> to see the macro boundary.</li><li>Select <code>clk</code> and choose <b>Edit</b>. Change its <b>Use</b> from <code>SIGNAL</code> to <code>CLOCK</code>, then accept the dialog. The <b>LEF source</b> tab shows the change.</li><li>Choose <b>Save</b> to validate and publish the edit. <b>File → Save as</b> writes another copy. <b>Macro properties</b> edits the macro class, size and obstruction rectangles.</li></ol>
+<h3>Make the same edit from a second shell</h3>
+<pre>ghostcell --session work ui select 'data_out[0]'
+ghostcell --session work ui set-pin clk USE CLOCK
+ghostcell --session work ui status
+ghostcell --session work ui save</pre>
+<p>The highlight appears in the open window. Status returns the selected pin, file path, dirty flag and conflict flag. The edit stays in memory until you save.</p>
+<h3>Use the Tcl console</h3>
+<p>Open <b>View → Command console</b> to enter commands in the window.</p>
+<pre>gc ui select {data_out[0]}
+gc ui status</pre>
+<p>The command dock and the interactive terminal that launched the GUI use one Tcl interpreter. Braces protect the bus brackets from Tcl substitution. To run a file in the session, use <code>ghostcell --session work ui source commands.tcl</code> from a shell.</p></article>
+
+<article data-book="GhostCell · User manual"><h2>Review a comparison</h2>
+<p>Compare the generated LEF with your saved copy. The first path supplies the reference. The second supplies the candidate.</p>
+<pre>ghostcell --session work compare lef \
+  build/demo/top.lef build/demo/edited.lef \
+  --out-dir build/demo/compare</pre>
+<p>Open <b>Comparison</b> or run <code>ghostcell --session work ui tab comparison</code>. Expect <b>FAIL</b> with one finding and one pin mismatch. Filter by pin or field. Select the row for <code>clk</code> to inspect both values, then activate it to zoom. The reference is read-only during comparison. Only its <code>use</code> changed.</p>
+<p>Pin mismatches count changed, missing and extra pins once each. Missing and extra are relative to the reference. Total findings also count macro differences. The size and overlap checks show whether each matches.</p>
+<h3>Files and exit status</h3>
+<table><tr><th>Result</th><th>Meaning</th></tr><tr><td>compare_result.json</td><td>Machine-readable findings, reference and candidate pin geometry, size and overlap. Reopen the file with <code>ghostcell gui FILE</code>.</td></tr><tr><td>*.ptn.pin</td><td>Lists reference placement for changed pin geometry. For named layers, supply the target tool’s IDs, for example <code>--eco-layer wireA=7 --eco-layer wireB=8</code>. Check the command output if it omits the ECO.</td></tr><tr><td>PASS / FAIL</td><td>Engineering result. A completed comparison exits zero by default. Use <code>--fail-on-difference</code> for a CI gate.</td></tr></table>
+<h3>Choose the comparison scope</h3><p>Use <code>--macro NAME</code> when the input files have multiple macros in common. Power and ground pins are filtered by default. Use <code>--include-power</code> to include them. Omitting <code>--session work</code> runs the comparison headlessly.</p>
+<h3>Try a routed block</h3><p>Open <code>examples/tessera-alu/alu.lef</code> to inspect a routed four-bit ALU. The accompanying RTL, Tcl script and Nangate45 profile let you repeat the Tessera route and compare the LEF with a GhostCell abstract. Both have 14 signal pins. Floorplan estimates and routed pin locations can differ.</p></article>
+
+<article data-book="GhostCell · User manual"><h2>Automate safely</h2>
+<h3>Validate files already on disk</h3>
+<pre>ghostcell validate --rtl tests/fixtures/top.sv \
+  --pdk sky130 --tech-lef techlibs/sky130/sky130_fd_sc_hd.tlef \
+  --lef build/demo/top.lef --lib build/demo/top.lib.gz \
+  --with-klayout --with-yosys</pre>
+<h3>Save from an external editor or script</h3>
+<pre>ghostcell lef read build/demo/top.lef
+ghostcell lef write build/demo/top.lef \
+  --content-file build/demo/edited.lef --expected-sha256 HASH</pre>
+<p>Replace <code>HASH</code> with the SHA-256 from the read response. GhostCell parses the staged LEF with KLayout and rechecks the current file before replacing it. Use <code>--create</code> for a new path. A stale hash or malformed LEF returns an error.</p>
+<h3>Watch project artifacts</h3>
+<pre>ghostcell project init build/demo --id demo --track build/demo/top.lef
+ghostcell project status build/demo
+ghostcell project watch build/demo --interval 0.5</pre>
+<p>Watch emits JSON lines when tracked file hashes or project state change. Pass <code>--project build/demo</code> to a generation, comparison or LEF write to record the operation. Stop watching with Ctrl-C.</p>
+<h3>Recover from common errors</h3>
+<ul><li><b>Unknown session.</b> Start the window with the same session name under the same operating-system user.</li><li><b>File changed on disk.</b> A clean window reloads. For unsaved edits, use <b>Save as</b> to keep both versions or <code>ui reload --discard</code> to accept the disk version.</li><li><b>Validation tool unavailable.</b> Check <code>ghostcell capabilities --json</code>. LEF saves require KLayout’s <code>strm2txt</code>. Install Yosys on the host to use <code>--with-yosys</code>.</li></ul></article>
+</body></html>

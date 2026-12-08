@@ -1,0 +1,9 @@
+name: sg13g2
+nominal_voltage: 1.2
+manufacturing_grid: 0.005
+layer_roles:
+  horizontal: [Metal2]
+  vertical: [Metal3]
+  io: [Metal2]
+  power: [TopMetal2]
+  obstruction: [Metal1, Metal2, Metal3]

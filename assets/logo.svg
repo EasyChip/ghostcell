@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" width="240" height="250">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A594FF"/>
+      <stop offset="100%" stop-color="#7C63E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="120" cy="228" rx="70" ry="10" fill="#1B1330" opacity="0.18"/>
+
+  <!-- body -->
+  <path d="
+    M 42,150
+    C 42,86 74,38 120,38
+    C 166,38 198,86 198,150
+    L 198,190
+    C 188,190 188,215 178,215
+    C 168,215 168,190 158.5,190
+    C 148,190 148,215 139,215
+    C 130,215 130,190 119,190
+    C 108,190 108,215 99.5,215
+    C 90,215 90,190 79.5,190
+    C 69,190 69,215 60,215
+    C 51,215 51,190 42,190
+    Z
+  " fill="url(#bodyGrad)" stroke="#2A2050" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- belly highlight -->
+  <ellipse cx="120" cy="95" rx="52" ry="34" fill="#FFFFFF" opacity="0.12"/>
+
+  <!-- eyes: simple, matching, wide open -->
+  <ellipse cx="83" cy="108" rx="16" ry="19" fill="#FFF9F2" stroke="#2A2050" stroke-width="4"/>
+  <circle cx="83" cy="112" r="7" fill="#2A2050"/>
+  <circle cx="80" cy="107" r="2.2" fill="#FFF9F2"/>
+
+  <ellipse cx="157" cy="108" rx="16" ry="19" fill="#FFF9F2" stroke="#2A2050" stroke-width="4"/>
+  <circle cx="157" cy="112" r="7" fill="#2A2050"/>
+  <circle cx="154" cy="107" r="2.2" fill="#FFF9F2"/>
+
+  <!-- big silly open-mouth grin, tongue out -->
+  <ellipse cx="120" cy="148" rx="27" ry="19" fill="#2A2050"/>
+  <ellipse cx="120" cy="159" rx="16" ry="14" fill="#F0748C" stroke="#2A2050" stroke-width="3"/>
+</svg>

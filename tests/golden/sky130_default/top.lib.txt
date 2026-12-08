@@ -1,0 +1,345 @@
+library (top_nldm) {
+  technology (cmos);
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  leakage_power_unit : "1nW";
+  capacitive_load_unit (1,pf);
+  pulling_resistance_unit : "1kohm";
+  nom_process : 1;
+  nom_temperature : 25;
+  nom_voltage : 1.8;
+  default_cell_leakage_power : 0;
+  default_fanout_load : 1;
+  default_max_transition : 0.3;
+  input_threshold_pct_fall : 50;
+  input_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  slew_lower_threshold_pct_fall : 30;
+  slew_lower_threshold_pct_rise : 30;
+  slew_upper_threshold_pct_fall : 70;
+  slew_upper_threshold_pct_rise : 70;
+ voltage_map (VDD, 1.8);
+ voltage_map (VSS, 0);
+ voltage_map (VPP, 1.8);
+ voltage_map (VBB, 0);
+  operating_conditions (ghostcell_nominal) {
+    process : 1;
+    temperature : 25;
+    voltage : 1.8;
+    tree_type : balanced_tree;
+  }
+  default_operating_conditions : ghostcell_nominal;
+  lu_table_template (ghostcell_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.010, 0.300");
+    index_2 ("0.001, 0.100");
+  }
+  cell (top) {
+    area : 1;
+    cell_leakage_power : 0;
+    pg_pin (VDD) {
+     voltage_name : VDD;
+     pg_type : primary_power;
+    }
+    pg_pin (VSS) {
+     voltage_name : VSS;
+     pg_type : primary_ground;
+    }
+    pg_pin (VPP) {
+     voltage_name : VPP;
+     pg_type : nwell;
+     physical_connection : device_layer;
+    }
+    pg_pin (VBB) {
+     voltage_name : VBB;
+     pg_type : pwell;
+     physical_connection : device_layer;
+    }
+    pin (clk) {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[7]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[6]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[5]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[4]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[3]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[2]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[1]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[0]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_out[7]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "clk data_in[7] data_in[6] data_in[5]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[6]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[4] data_in[3] data_in[2] data_in[1]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[5]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[0] scan_en clk data_in[7]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[4]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[6] data_in[5] data_in[4] data_in[3]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[3]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[2] data_in[1] data_in[0] scan_en";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[2]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "clk data_in[7] data_in[6] data_in[5]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[1]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[4] data_in[3] data_in[2] data_in[1]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin ("data_out[0]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+      timing () {
+        related_pin : "data_in[0] scan_en clk data_in[7]";
+        timing_sense : "non_unate";
+        cell_rise (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        cell_fall (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        rise_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+        fall_transition (ghostcell_delay_template) {
+          index_1 ("0.010, 0.300");
+          index_2 ("0.001, 0.100");
+          values ("0.001, 0.001", "0.001, 0.001");
+        }
+      }
+    }
+    pin (scan_en) {
+      direction : "inout";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+  }
+}

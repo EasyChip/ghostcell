@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=GhostCell
+Exec=ghostcell gui %f
+Icon=ghostcell
+Type=Application
+Categories=Development;Electronics;
+MimeType=text/plain;

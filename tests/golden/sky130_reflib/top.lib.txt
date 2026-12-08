@@ -1,0 +1,326 @@
+library (top_nldm) {
+  technology (cmos);
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  leakage_power_unit : "1nW";
+  capacitive_load_unit (1,pf);
+  pulling_resistance_unit : "1kohm";
+  nom_process : 1;
+  nom_temperature : 25;
+  nom_voltage : 1.8;
+  lu_table_template (donor_delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.010, 0.300");
+    index_2 ("0.001, 0.100");
+  }
+ voltage_map (VDD, 1.8);
+ voltage_map (VSS, 0);
+ voltage_map (VPP, 1.8);
+ voltage_map (VBB, 0);
+  cell (top) {
+    area : 1;
+    pg_pin (VDD) {
+     voltage_name : VDD;
+     pg_type : primary_power;
+    }
+    pg_pin (VSS) {
+     voltage_name : VSS;
+     pg_type : primary_ground;
+    }
+    pg_pin (VPP) {
+     voltage_name : VPP;
+     pg_type : nwell;
+     physical_connection : device_layer;
+    }
+    pg_pin (VBB) {
+     voltage_name : VBB;
+     pg_type : pwell;
+     physical_connection : device_layer;
+    }
+    pin (clk) {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[7]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[6]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[5]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[4]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[3]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[2]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[1]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_in[0]") {
+      direction : "input";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+    pin ("data_out[7]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "clk data_in[7] data_in[6] data_in[5]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[6]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[4] data_in[3] data_in[2] data_in[1]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[5]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[0] scan_en clk data_in[7]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[4]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[6] data_in[5] data_in[4] data_in[3]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[3]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[2] data_in[1] data_in[0] scan_en";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[2]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "clk data_in[7] data_in[6] data_in[5]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[1]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[4] data_in[3] data_in[2] data_in[1]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin ("data_out[0]") {
+      direction : "output";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+            timing () {
+              related_pin : "data_in[0] scan_en clk data_in[7]";
+              timing_sense : "positive_unate";
+              cell_rise (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              cell_fall (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              rise_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+              fall_transition (donor_delay_template) {
+                index_1 ("0.010, 0.300");
+                index_2 ("0.001, 0.100");
+                values ("0.010, 0.020", "0.030, 0.040");
+              }
+            }
+    }
+    pin (scan_en) {
+      direction : "inout";
+      related_power_pin : "VDD";
+      related_ground_pin : "VSS";
+    }
+  }
+}

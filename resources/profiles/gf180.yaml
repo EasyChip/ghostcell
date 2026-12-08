@@ -1,0 +1,18 @@
+# GlobalFoundries GF180MCU PDK (gf180mcu_fd_sc_mcu*t5v0 tech LEFs)
+# The "io" and "power" candidate lists are ordered so the same profile works
+# across the 2LM-6LM metal-stack tech LEF variants: whichever named layer is
+# topmost/present in a given stack wins; if none of the names exist the run
+# fails loudly rather than guessing (matches the sky130 "io" contract).
+name: gf180
+nominal_voltage: 5.0
+manufacturing_grid: 0.005
+layer_roles:
+  vertical: [Metal2]
+  horizontal: [Metal3, Metal1]
+  io: [MetalTop, Metal5, Metal4, Metal3]
+  power: [Metal4, MetalTop]
+  # CON is a cut/contact layer (TYPE CUT), not a routing layer, so it's never
+  # eligible here -- this parser only tracks TYPE ROUTING layers. Metal1 is
+  # the lowest routing metal in this PDK's stack, playing the same role
+  # sky130's li1/met1 obstruction pair does.
+  obstruction: [Metal1]

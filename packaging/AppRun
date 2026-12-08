@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+app=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export LD_LIBRARY_PATH="$app/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PATH="$app/usr/lib/klayout:$PATH"
+export TCL_LIBRARY="$app/usr/share/tcltk/tcl8.6"
+export QT_PLUGIN_PATH="$app/usr/plugins"
+exec "$app/usr/bin/ghostcell" "$@"

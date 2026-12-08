@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GhostCell Developer Manual</title><link rel="stylesheet" href="manual.css"></head><body>
+<article class="cover" data-book="GhostCell · Developer manual"><p class="edition">GHOSTCELL 0.2.0  /  C++20</p>
+<h1>Developer manual</h1><p>Build the native engine, follow a command from the shell to the layout window, and bring up a technology using a YAML profile and a technology LEF.</p>
+<h3>Application map</h3>
+<table><tr><td>Entry points</td><td>Headless CLI, Tcl command dock, launching terminal and named GUI sessions.</td></tr><tr><td>Shared engine</td><td>SystemVerilog elaboration, profile resolution, LEF and Liberty generation, comparison and file operations.</td></tr><tr><td>Validation</td><td>Native interface checks with independent KLayout and Yosys readers when requested.</td></tr><tr><td>Artifacts</td><td>Macro LEF, compressed Liberty, comparison JSON, eligible pin-placement ECOs and project state.</td></tr></table>
+<h3>Reading order</h3><p>Build and source layout · 2<br>Command and document contracts · 3<br>PDK integration · 4<br>Power and timing models · 5<br>Regression tests and release packaging · 6</p></article>
+
+<article data-book="GhostCell · Developer manual"><h2>Build and locate the code</h2>
+<p>The Linux application uses Qt 5.15 Core, Gui, Widgets and Network, Tcl, zlib, yaml-cpp and slang. Configure with CMake 3.24 or newer. With no installed slang package, the build fetches the v10.0 source tag. Python 3 runs the integration tests.</p>
+<pre>cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --parallel 2
+ctest --test-dir build/native --output-on-failure
+build/native/ghostcell capabilities --json</pre>
+<table><tr><th>Source under src/</th><th>Responsibility</th></tr><tr><td>main.cpp</td><td>Chooses QCoreApplication or QApplication, opens sessions, forwards requests and runs the project watch loop.</td></tr><tr><td>engine.h<br>commands.cpp</td><td>Shared command interface, argument parsing, file I/O, hash-guarded writes and project metadata.</td></tr><tr><td>rtl.cpp</td><td>slang elaborates the selected module from the supplied RTL sources. Scalar and one-dimensional packed ports are expanded in declared bit order.</td></tr><tr><td>generate.cpp</td><td>Resolves routing layers, supply ports and placement constraints, emits both abstracts and validates the result. liberty.cpp expands bus interfaces for validation and comparison.</td></tr><tr><td>lef.cpp</td><td>Parses LEF statements, compares pin shapes and overlap coverage, and maps reference geometry to ECO layer IDs.</td></tr><tr><td>window.cpp<br>editor.cpp</td><td>The Qt window, Tcl interpreter, document state and property dialogs. The dialogs edit LEF blocks in the source document.</td></tr><tr><td>resources.qrc<br>desktop.qss</td><td>Compiled assets, bundled PDK profiles, fonts and the desktop stylesheet.</td></tr></table>
+<p>The CMake target <code>ghostcell_core</code> is the in-tree static library. Consumers from other processes can drive the installed CLI and its versioned JSON formats.</p></article>
+
+<article data-book="GhostCell · Developer manual"><h2>Command and document contracts</h2>
+<h3>Extend a shared operation</h3>
+<p>Add the command and options to <code>gc::dispatch(QStringList)</code>. Return a <code>gc::Result</code> containing output, an optional document path and the exit code. A generation command returning a LEF path can display that output in an attached window. The same dispatch function serves headless calls.</p>
+<pre>auto result = gc::dispatch({"lef", "read", filename});
+auto document = QJsonDocument::fromJson(result.output.toUtf8());
+auto hash = document.object().value("sha256").toString();</pre>
+<p>In-process callers handle <code>gc::Error</code> and other exceptions at their command boundary. Window-specific operations such as <code>ui select</code> and <code>ui save</code> belong in <code>Window::execute</code>. Tcl scripts can always use <code>gc</code> followed by ordinary command words.</p>
+<h3>Attach a second process</h3>
+<p><code>ghostcell --session NAME …</code> sends a newline-terminated JSON object containing the argument array and caller’s working directory through a per-user Qt local socket. The server restores its working directory after execution and replies with output and exit code. A session lock coordinates ownership of the socket. Automated clients can use the CLI wrapper.</p>
+<h3>Preserve edits across processes</h3>
+<p><code>lef read</code> returns text and the hash of the bytes read. A write validates staged bytes with KLayout, locks the parent directory, rechecks the expected SHA-256, and publishes the file atomically. A competing writer using the same prior hash receives an error. New-file creation guards against overwrites. Generation validates staged outputs before publishing. Publication retains the previous files through project recording so an error can roll back the batch.</p>
+<p>The desktop watches files and directories so it can reattach after a rename. A clean document reloads on an external edit. A dirty document retains the editor buffer and reports a conflict. Preserve this behavior when changing save or reload paths.</p></article>
+
+<article data-book="GhostCell · Developer manual"><h2>Bring up a PDK</h2>
+<p>Start with a vendor technology LEF and an external YAML profile. All technologies use the same reader. This profile is included at <code>examples/tessera-alu/nangate45.yaml</code>.</p>
+<pre>name: nangate45
+nominal_voltage: 1.1
+manufacturing_grid: 0.005
+layer_roles:
+  vertical: [metal2]
+  horizontal: [metal3]
+  io: [metal3]
+  power: [metal4]
+  obstruction: [metal1]</pre>
+<h3>Resolve roles against actual routing layers</h3>
+<p>The reader takes direction, pitch and width from <code>TYPE ROUTING</code> blocks. For two-axis pitch it uses Y for horizontal routing and X for vertical routing. Candidate names are tried in YAML order. Vertical and horizontal roles fall back to matching routing directions. The I/O role must resolve. The power role defaults to the resolved horizontal layer. Each available obstruction layer is retained.</p>
+<h3>Test one block with real readers</h3>
+<pre>export TESSERA_ROOT="$HOME/tessera"
+ghostcell gen all --rtl examples/tessera-alu/alu.v \
+  --pdk-profile examples/tessera-alu/nangate45.yaml \
+  --tech-lef "$TESSERA_ROOT/test/Nangate45/Nangate45_tech.lef" \
+  --out-dir build/pdk-check --with-klayout --with-yosys</pre>
+<p>Check the expanded signal count (14 for the ALU), layer names, rail uses and pin bounds. Compare the output against the routed example with <code>compare lef</code>. Outline or placement differences are expected for this floorplan estimate.</p>
+<p>To ship a bundled profile, add its YAML under <code>resources/profiles/</code>, add a Qt resource alias, and update the bundled names in generation, capabilities and the GUI chooser. Exercise generation with a matching technology fixture.</p></article>
+
+<article data-book="GhostCell · Developer manual"><h2>Power and timing models</h2>
+<p>The default supplies tie <code>VPP</code> to the n-well at nominal voltage and <code>VBB</code> to the p-well at ground. A supply map provides explicit rails and related power and ground names per signal-pin pattern. For example, save the following as <code>build/sky130-supplies.yaml</code>.</p>
+<pre>supplies:
+  VDD: {type: primary_power, voltage: 1.8}
+  VSS: {type: primary_ground, voltage: 0}
+  VPP: {type: nwell, voltage: 1.8}
+  VBB: {type: pwell, voltage: 0}
+pin_power:
+  - pins: ["*"]
+    power: VDD
+    ground: VSS
+    nwell: VPP
+    pwell: VBB</pre>
+<p>Pass <code>--supply-map build/sky130-supplies.yaml</code> to generation. All four names in each rule must exist in the supplies map. Use specific patterns before a final wildcard rule.</p>
+<h3>Generate with a donor Liberty</h3>
+<pre>ghostcell gen lib --rtl tests/fixtures/top.sv --pdk sky130 \
+  --tech-lef techlibs/sky130/sky130_fd_sc_hd.tlef \
+  --ref-lib tests/fixtures/donor.lib \
+  --donor-cell BUF_X1 --donor-output-pin Z \
+  --out-dir build/donor --with-yosys</pre>
+<p>The bundled template supplies synthetic timing when a donor is omitted. A donor can provide timing-table content for early estimates. Outputs omit inferred Boolean functions. Downstream Yosys flows should read these cells with <code>read_liberty -lib</code>.</p>
+<h3>Cross-check outputs</h3><p>The native validator checks the extracted signal interface, geometric bounds, routing layers, nominal voltage and agreement between LEF and Liberty power pins. KLayout independently reads the LEF. Yosys independently parses the Liberty and checks the module ports.</p></article>
+
+<article data-book="GhostCell · Developer manual"><h2>Test and package a change</h2>
+<h3>Choose a regression</h3>
+<table><tr><th>Change</th><th>Evidence to collect</th></tr><tr><td>Writer or PDK</td><td>Run the Sky130, GF180 and donor-library golden comparisons. Inspect changes to geometry or timing before updating a fixture.</td></tr><tr><td>LEF comparison</td><td>Exercise equivalent overlap decompositions, sub-grid coordinate differences and ECO side detection for inset pins.</td></tr><tr><td>Document edits</td><td>Run the simultaneous-writer test and the offscreen live-session test. Verify dirty-buffer preservation and save conflict detection.</td></tr><tr><td>Qt forms</td><td>The editor-properties test opens the real dialogs and verifies changes to the targeted pin or macro block.</td></tr></table>
+<h3>Produce Linux artifacts</h3>
+<pre>ctest --test-dir build/native --output-on-failure
+scripts/package-linux.sh build/native build/release
+scripts/make-release-metadata.sh build/release
+(cd build/release &amp;&amp; sha256sum -c SHA256SUMS)</pre>
+<p>The packager creates a Debian package, relocatable archive and AppImage. The archive and AppImage include the Qt plugins, Tcl library and KLayout reader. The Debian package declares system dependencies. Yosys is discovered on the host. Check <code>PACKAGING.md</code> for release prerequisites, smoke checks and runtime verification.</p>
+<h3>Maintain the desktop and manuals together</h3>
+<p>Update shared artwork under <code>assets/</code>, the Qt palette in <code>window.cpp</code>, controls in <code>desktop.qss</code>, and print styles in <code>docs/manual.css</code>. Regenerate the PDFs with <code>scripts/build-manuals.sh</code>. The install step places them in <code>share/doc/ghostcell</code> for the Help menu.</p>
+<p>The default <code>main</code> branch contains the native product. The <code>legacy</code> branch preserves the previous Python application and Tauri viewer.</p></article></body></html>

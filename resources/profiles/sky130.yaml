@@ -1,0 +1,10 @@
+# Sky130 open PDK (sky130_fd_sc_* tech LEFs)
+name: sky130
+nominal_voltage: 1.8
+manufacturing_grid: 0.005
+layer_roles:
+  vertical: [met2]
+  horizontal: [met3]
+  io: [met5]
+  power: [met4]
+  obstruction: [li1, met1]

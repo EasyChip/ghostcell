@@ -1,0 +1,191 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 2000 ;
+END UNITS
+
+MACRO alu
+  FOREIGN alu 0 0 ;
+  CLASS BLOCK ;
+  SIZE 24 BY 24 ;
+  PIN a[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 10.115 0.07 10.185 ;
+    END
+  END a[0]
+  PIN a[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 12.075 0.07 12.145 ;
+    END
+  END a[1]
+  PIN a[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 10.955 0.07 11.025 ;
+    END
+  END a[2]
+  PIN a[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 11.795 0.07 11.865 ;
+    END
+  END a[3]
+  PIN b[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 12.635 0.07 12.705 ;
+    END
+  END b[0]
+  PIN b[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 12.915 0.07 12.985 ;
+    END
+  END b[1]
+  PIN b[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 10.395 0.07 10.465 ;
+    END
+  END b[2]
+  PIN b[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 11.515 0.07 11.585 ;
+    END
+  END b[3]
+  PIN op[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 13.475 0.07 13.545 ;
+    END
+  END op[0]
+  PIN op[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 10.675 0.07 10.745 ;
+    END
+  END op[1]
+  PIN result[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 13.755 0.07 13.825 ;
+    END
+  END result[0]
+  PIN result[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 11.235 0.07 11.305 ;
+    END
+  END result[1]
+  PIN result[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 13.195 0.07 13.265 ;
+    END
+  END result[2]
+  PIN result[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+        RECT  0 12.355 0.07 12.425 ;
+    END
+  END result[3]
+  OBS
+    LAYER metal1 ;
+     RECT  3.04 11.115 3.23 12.685 ;
+     RECT  3.23 4.115 3.61 16.885 ;
+     RECT  3.61 4.115 4.37 18.285 ;
+     RECT  4.37 5.515 4.94 18.285 ;
+     RECT  4.94 6.915 5.13 16.885 ;
+     RECT  5.13 8.315 8.17 16.885 ;
+     RECT  8.17 5.515 8.55 16.885 ;
+     RECT  8.55 5.515 8.74 18.285 ;
+     RECT  8.74 5.515 9.31 19.685 ;
+     RECT  9.31 6.915 9.5 19.685 ;
+     RECT  9.5 6.915 9.69 18.285 ;
+     RECT  9.69 6.915 9.88 11.285 ;
+     RECT  9.88 8.315 10.07 9.885 ;
+    LAYER metal2 ;
+     RECT  3.67 4.62 3.74 5.04 ;
+     RECT  3.48 5.04 3.74 5.075 ;
+     RECT  2.91 5.075 3.74 5.18 ;
+     RECT  2.91 5.18 4.31 5.915 ;
+     RECT  2.91 5.915 5.26 6.16 ;
+     RECT  2.91 6.16 5.64 6.3 ;
+     RECT  2.91 6.3 8.49 6.44 ;
+     RECT  2.91 6.44 8.68 6.58 ;
+     RECT  2.91 6.58 9.06 7.42 ;
+     RECT  2.91 7.42 9.25 7.98 ;
+     RECT  2.91 7.98 9.63 8.68 ;
+     RECT  2.91 8.68 9.82 8.715 ;
+     RECT  2.91 8.715 10.39 8.82 ;
+     RECT  2.53 8.82 10.39 11.34 ;
+     RECT  0.06 11.34 10.39 11.76 ;
+     RECT  0.06 11.76 10.2 12.88 ;
+     RECT  0.06 12.88 10.01 13.3 ;
+     RECT  2.91 13.3 10.01 15.96 ;
+     RECT  3.29 15.96 10.01 17.08 ;
+     RECT  3.29 17.08 4.5 17.5 ;
+     RECT  3.29 17.5 3.93 17.745 ;
+     RECT  8.61 17.08 10.01 18.025 ;
+     RECT  8.8 18.025 10.01 18.48 ;
+     RECT  8.8 18.48 9.44 19.04 ;
+    LAYER metal3 ;
+     RECT  0.025 11.375 0.035 13.265 ;
+     RECT  0.035 10.115 0.06 13.825 ;
+     RECT  0.06 10.115 2.495 13.965 ;
+     RECT  2.495 8.855 2.875 13.965 ;
+     RECT  2.875 8.855 3.445 15.925 ;
+     RECT  3.445 8.715 4.395 15.925 ;
+     RECT  4.395 8.575 4.54 15.925 ;
+     RECT  4.54 8.295 4.775 15.925 ;
+     RECT  4.775 6.195 5.675 15.925 ;
+     RECT  5.675 8.575 7.815 15.925 ;
+     RECT  7.815 8.575 8.765 16.625 ;
+     RECT  8.765 8.575 9.145 18.305 ;
+     RECT  9.145 7.455 9.405 18.445 ;
+     RECT  9.405 8.295 9.665 18.445 ;
+     RECT  9.665 8.295 9.82 8.785 ;
+     RECT  9.665 11.655 9.855 18.445 ;
+     RECT  9.855 18.375 10.045 18.445 ;
+     RECT  9.855 11.655 10.235 12.845 ;
+     RECT  10.235 11.655 10.425 11.725 ;
+    LAYER metal4 ;
+     RECT  9.265 7.42 9.405 8.82 ;
+     RECT  8.985 8.82 9.405 10.22 ;
+     RECT  4.505 10.22 9.125 10.36 ;
+     RECT  4.505 10.36 4.645 12.46 ;
+  END
+END alu
+END LIBRARY

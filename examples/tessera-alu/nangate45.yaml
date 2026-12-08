@@ -1,0 +1,9 @@
+name: nangate45
+nominal_voltage: 1.1
+manufacturing_grid: 0.005
+layer_roles:
+  vertical: [metal2]
+  horizontal: [metal3]
+  io: [metal3]
+  power: [metal4]
+  obstruction: [metal1]

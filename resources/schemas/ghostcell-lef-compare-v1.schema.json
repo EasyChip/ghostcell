@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easychip.example/schemas/ghostcell-lef-compare-v1.schema.json",
+  "title": "GhostCell LEF comparison result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "reference_file",
+    "compare_file",
+    "macro",
+    "include_power",
+    "status",
+    "findings",
+    "size",
+    "overlap",
+    "pins"
+  ],
+  "properties": {
+    "schema": { "const": "ghostcell-lef-compare-v1" },
+    "generated_at": { "type": "string" },
+    "reference_file": { "type": "string" },
+    "compare_file": { "type": "string" },
+    "macro": { "type": "string", "minLength": 1 },
+    "include_power": { "type": "boolean" },
+    "status": { "enum": ["PASS", "FAIL"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "pin", "fields", "reference", "compare"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "pin": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reference": {},
+          "compare": {}
+        }
+      }
+    },
+    "size": { "$ref": "#/$defs/comparison" },
+    "overlap": { "$ref": "#/$defs/comparison" },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "compare"],
+      "properties": {
+        "reference": { "type": "object" },
+        "compare": { "type": "object" }
+      }
+    }
+  },
+  "$defs": {
+    "comparison": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["reference", "compare", "match"],
+          "properties": {
+            "reference": {},
+            "compare": {},
+            "match": { "type": "boolean" }
+          }
+        }
+      ]
+    }
+  }
+}

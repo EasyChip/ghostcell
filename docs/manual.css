@@ -1,0 +1,35 @@
+@font-face { font-family: Archivo; src: url(../assets/fonts/Archivo.ttf); font-weight: 400; }
+@font-face { font-family: Plex; src: url(../assets/fonts/IBMPlexMono.ttf); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { background: #d4d4d4; }
+body { margin: 0; font: 11.5pt/1.46 Archivo,Arial,sans-serif; color: #141414; counter-reset: page; }
+article { position: relative; width: 210mm; min-height: 296.5mm; padding: 32mm 19mm 22mm; margin: 0 auto; background: white; break-after: page; counter-increment: page; }
+article:last-child { break-after: auto; }
+article::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 19mm; background: url(../assets/easychip.svg) left 19mm center / 35mm auto no-repeat, url(../assets/logo.png) right 19mm center / 13mm auto no-repeat, #0b0b0b; }
+article::after { content: attr(data-book) "    /    " counter(page); position: absolute; left: 19mm; right: 19mm; bottom: 11mm; padding-top: 2mm; border-top: 1px solid #aaa; color: #444; font: 8pt Plex,monospace; }
+h1,h2,h3,p,pre,figure,table { margin: 0; }
+h1 { font-size: 43pt; line-height: 1; letter-spacing: -2.5pt; font-weight: 700; margin: 3mm 0 7mm; }
+h2 { font-size: 28pt; line-height: 1.05; letter-spacing: -1.2pt; font-weight: 700; margin: 0 0 7mm; }
+h3 { font-size: 14pt; line-height: 1.22; margin: 6mm 0 2mm; }
+p + p, pre + p { margin-top: 3mm; }
+pre,code,.edition,td:first-child { font-family: Plex,monospace; }
+code { font-size: .85em; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #141414; border-left: 3px solid #a594ff; color: #f2f2f2; margin: 3mm 0; padding: 3.5mm 4mm; font-size: 9pt; line-height: 1.5; }
+.edition { font-size: 9pt; color: #a3a3a3; letter-spacing: 1px; }
+.cover { background: #0b0b0b; color: #f2f2f2; }
+.cover h3 { color: white; }
+.cover::after { color: #d4d4d4; border-color: #383838; }
+.cover p { max-width: 157mm; }
+figure { margin: 7mm 0 0; }
+figure img { display: block; width: 100%; border: 1px solid #4d4d4d; }
+figcaption { font-size: 9pt; margin-top: 2mm; color: #bdbdbd; }
+table { width: 100%; border-collapse: collapse; margin-top: 3mm; }
+th,td { text-align: left; padding: 2.4mm 2mm 2.4mm 0; vertical-align: top; border-bottom: 1px solid #ccc; }
+th { font-size: 10pt; }
+td:first-child { font-size: 9pt; width: 30%; }
+.cover td { border-color: #444; }
+.cover td:first-child { color: #bdbdbd; }
+ul,ol { margin: 2mm 0; padding-left: 6mm; }
+li + li { margin-top: 1.6mm; }
+a { color: inherit; }

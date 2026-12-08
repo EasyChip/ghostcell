@@ -1,0 +1,13 @@
+<RCC><qresource prefix="/">
+  <file alias="profiles/sky130.yaml">../resources/profiles/sky130.yaml</file>
+  <file alias="profiles/sg13g2.yaml">../resources/profiles/sg13g2.yaml</file>
+  <file alias="profiles/gf180.yaml">../resources/profiles/gf180.yaml</file>
+  <file alias="icon.svg">../assets/logo.svg</file>
+  <file alias="easychip.svg">../assets/easychip.svg</file>
+  <file alias="archivo.ttf">../assets/fonts/Archivo.ttf</file>
+  <file alias="plex-mono.ttf">../assets/fonts/IBMPlexMono.ttf</file>
+  <file alias="desktop.qss">desktop.qss</file>
+  <file alias="example/reference.lef">../tests/fixtures/compare/ref.lef</file>
+  <file alias="example/candidate.lef">../tests/fixtures/compare/cmp_diff.lef</file>
+  <file>synthetic.lib.in</file>
+</qresource></RCC>

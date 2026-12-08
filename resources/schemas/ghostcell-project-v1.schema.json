@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easychip.example/schemas/ghostcell-project-v1.schema.json",
+  "title": "GhostCell project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "project_id", "tracked_files"],
+  "properties": {
+    "schema": { "const": "ghostcell-project-v1" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "tracked_files": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

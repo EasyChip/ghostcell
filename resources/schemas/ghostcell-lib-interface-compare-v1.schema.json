@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://easychip.example/schemas/ghostcell-lib-interface-compare-v1.schema.json",
+  "title": "GhostCell Liberty interface comparison v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "reference_file",
+    "compare_file",
+    "macro",
+    "status",
+    "findings",
+    "pins"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ghostcell-lib-interface-compare-v1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "reference_file": {
+      "type": "string"
+    },
+    "compare_file": {
+      "type": "string"
+    },
+    "macro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "pin",
+          "fields",
+          "reference",
+          "compare"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pin": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reference": {},
+          "compare": {}
+        }
+      }
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "compare"
+      ],
+      "properties": {
+        "reference": {
+          "type": "object"
+        },
+        "compare": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "description": "Compares signal bit names and directions, supply names and pg_type, and library nominal voltage for a selected cell."
+}

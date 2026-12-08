@@ -1,0 +1,50 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+MACRO block
+  CLASS BLOCK ;
+  SIZE 12.0000 BY 10.0000 ;
+  LAYER OVERLAP ;
+    RECT 0.0000 0.0000 12.0000 10.0000 ;
+  PIN b
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met1 ;
+        RECT 9.0000 6.0000 10.0000 7.0000 ;
+    END
+  END b
+  PIN z
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met1 ;
+        RECT 4.0000 9.0000 5.0000 10.0000 ;
+    END
+  END z
+  PIN c
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met1 ;
+        RECT 11.0000 4.0000 12.0000 5.0000 ;
+    END
+  END c
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met2 ;
+        RECT 0.0000 0.0000 12.0000 1.0000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met2 ;
+        RECT 0.0000 9.0000 12.0000 10.0000 ;
+    END
+  END VSS
+END block
+END LIBRARY

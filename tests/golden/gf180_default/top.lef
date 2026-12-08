@@ -1,0 +1,209 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+MACRO top
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  FOREIGN top 0 0 ;
+  SIZE 46.8000 BY 46.8000 ;
+  SYMMETRY X Y ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 0.0000 14.1800 7.2000 14.6200 ;
+   END
+  END clk
+  PIN data_in[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 0.0000 17.7800 7.2000 18.2200 ;
+   END
+  END data_in[7]
+  PIN data_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 0.0000 21.3800 7.2000 21.8200 ;
+   END
+  END data_in[6]
+  PIN data_in[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 0.0000 24.9800 7.2000 25.4200 ;
+   END
+  END data_in[5]
+  PIN data_in[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 0.0000 28.5800 7.2000 29.0200 ;
+   END
+  END data_in[4]
+  PIN data_in[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 14.1800 0.0000 14.6200 7.2000 ;
+   END
+  END data_in[3]
+  PIN data_in[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 17.7800 0.0000 18.2200 7.2000 ;
+   END
+  END data_in[2]
+  PIN data_in[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 21.3800 0.0000 21.8200 7.2000 ;
+   END
+  END data_in[1]
+  PIN data_in[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 24.9800 0.0000 25.4200 7.2000 ;
+   END
+  END data_in[0]
+  PIN data_out[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 28.5800 0.0000 29.0200 7.2000 ;
+   END
+  END data_out[7]
+  PIN data_out[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 39.6000 14.1800 46.8000 14.6200 ;
+   END
+  END data_out[6]
+  PIN data_out[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 39.6000 17.7800 46.8000 18.2200 ;
+   END
+  END data_out[5]
+  PIN data_out[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 39.6000 21.3800 46.8000 21.8200 ;
+   END
+  END data_out[4]
+  PIN data_out[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 39.6000 24.9800 46.8000 25.4200 ;
+   END
+  END data_out[3]
+  PIN data_out[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 39.6000 28.5800 46.8000 29.0200 ;
+   END
+  END data_out[2]
+  PIN data_out[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 14.1800 39.6000 14.6200 46.8000 ;
+   END
+  END data_out[1]
+  PIN data_out[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 17.7800 39.6000 18.2200 46.8000 ;
+   END
+  END data_out[0]
+  PIN scan_en
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.001 ;
+    PORT
+       LAYER Metal5 ;
+          RECT 21.3800 39.6000 21.8200 46.8000 ;
+   END
+  END scan_en
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+       LAYER Metal4 ;
+          RECT 0.0000 9.3600 46.8000 16.5600 ;
+   END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+       LAYER Metal4 ;
+          RECT 0.0000 18.7200 46.8000 25.9200 ;
+   END
+  END VSS
+  PIN VPP
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+       LAYER Metal4 ;
+          RECT 0.0000 28.0800 46.8000 35.2800 ;
+   END
+  END VPP
+  PIN VBB
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+       LAYER Metal4 ;
+          RECT 0.0000 37.4400 46.8000 44.6400 ;
+   END
+  END VBB
+  OBS
+    LAYER Metal1 ;
+      RECT 0.0000 0.0000 46.8000 46.8000 ;
+  END
+END top
+END LIBRARY
